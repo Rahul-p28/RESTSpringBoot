@@ -7,7 +7,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
 public class JobRestController {
@@ -45,4 +44,14 @@ public class JobRestController {
         return "Job Deleted Successfully";
     }
 
+    @GetMapping("load")
+    public String loadData(){
+        jobService.load();
+        return "Loading Data";
+    }
+
+    @GetMapping("jobPosts/keyword/{keyword}")
+    public List<JobPost>searchByKeyword(@PathVariable String keyword){
+        return jobService.search(keyword);
+    }
 }
